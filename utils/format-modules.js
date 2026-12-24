@@ -68,7 +68,7 @@ function formatModules(mods) {
     [["Name", "Size", "Percent"]],
     Object.keys(modsMap)
       .map(fileName => modsMap[fileName])
-      .sort((a, b) => a.size < b.size) // sort largest first
+      .sort((a, b) => b.size - a.size) // sort largest first
       .map(mod => [
         `${mod.fileName} ${mod.num > 1 ? `(${mod.num})` : ""}`,
         filesize(mod.size),
